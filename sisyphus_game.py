@@ -1336,13 +1336,19 @@ def choose_final_path(state: GameState) -> None:
         print("Type TURN, BURN, or KILL.")
 
 
-def play() -> None:
-    state = GameState()
-    print(INTRO)
+def play(
+    state: GameState | None = None,
+    checkpoint: Callable[[GameState], None] | None = None,
+) -> None:
+    if state is None:
+        state = GameState()
+        print(INTRO)
     print()
     print("Type HELP for verbs. Type THINK when you want the other weather.")
-    for scene in make_scenes():
+    for scene in make_scenes()[state.chapter:]:
         present_scene(scene, state)
+        if checkpoint is not None:
+            checkpoint(state)
     choose_final_path(state)
     ending = determine_ending(state)
     print()
@@ -1360,4 +1366,6 @@ def play() -> None:
 
 
 if __name__ == "__main__":
-    play()
+    from sisyphus_checkpoint import run_terminal
+
+    run_terminal(GameState, len(make_scenes()), play)

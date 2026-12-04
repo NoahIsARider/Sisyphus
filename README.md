@@ -45,6 +45,16 @@ automated playthroughs of all 19 scenes and all 4 endings).
 python3 sisyphus_game.py
 ```
 
+For a terminal playthrough with scene checkpoints:
+
+```bash
+python3 sisyphus_game.py --checkpoint case.json
+python3 sisyphus_game.py --resume case.json
+```
+
+Progress is saved after each successful `CONTINUE`. Interactions within an
+unfinished scene can be replayed from its beginning.
+
 ## Commands
 
 | Command | Purpose |
@@ -91,7 +101,7 @@ The game tracks three hidden attributes — COURAGE, LUCIDITY, and REASON — al
 - Most choices reconverge. Their function is to tint a scene, alter internal variables, and decide what kind of person Jonah is becoming.
 - Drinking lowers LUCIDITY. Sustained low LUCIDITY unlocks content that is otherwise inaccessible — and closes other paths permanently.
 - The THINK command reveals different voices depending on your current state. At low LUCIDITY, the voices become unreliable.
-- There is no save system. The game is designed to be played in one sitting.
+- The browser edition plays in a single sitting. Terminal checkpoints are optional.
 
 ## Testing
 

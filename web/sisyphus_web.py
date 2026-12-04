@@ -292,13 +292,16 @@ async def choose_final_path(state: GameState) -> None:
             return
         print('Type TURN, BURN, or KILL.')
 
-async def play() -> None:
-    state = GameState()
-    print(INTRO)
+async def play(state: GameState | None=None, checkpoint: Callable[[GameState], None] | None=None) -> None:
+    if state is None:
+        state = GameState()
+        print(INTRO)
     print()
     print('Type HELP for verbs. Type THINK when you want the other weather.')
-    for scene in make_scenes():
+    for scene in make_scenes()[state.chapter:]:
         await present_scene(scene, state)
+        if checkpoint is not None:
+            checkpoint(state)
     await choose_final_path(state)
     ending = determine_ending(state)
     print()
