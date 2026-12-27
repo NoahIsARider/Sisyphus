@@ -111,4 +111,11 @@ python3 -m unittest discover -s tests -v
 
 ## License
 
-This project is provided as-is for personal and educational use.
+SISYPHUS ships under two licenses, split by what the file is.
+
+| What | License | Terms |
+| --- | --- | --- |
+| **Source code** — `sisyphus_game.py`, `sisyphus_checkpoint.py`, `web/sisyphus_web.py`, `web/main.js`, `web/build.py`, `tests/`, and the web shell | [MIT](LICENSE) | use, modify and commercialise freely; keep the copyright notice |
+| **The story** — the plot, the characters, the seven chapters, the four endings and every line of text in `sisyphus_cli_script.md`, `sisyphus_game.py` and `web/commands_*.json`, plus the screenshots in `assets/` | [All rights reserved](STORY-LICENSE.md) | no reuse, no adaptation (sequel, remake, spin-off, translation, film, novel, comic, fan work), no redistribution, no commercial use or model training without written permission |
+
+The Python that runs the game is MIT; the words it prints are not licensed for reuse. See [STORY-LICENSE.md](STORY-LICENSE.md) for the exact scope and terms.
